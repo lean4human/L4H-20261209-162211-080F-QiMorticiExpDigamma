@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Gamma$ be Euler’s gamma function and $\\psi(s)=\\Gamma^{\\prime}(s)/\\Gamma(s)$ for real $s>0$.",
+      "id": "digamma-definition",
+      "lean_fragment": "logDeriv Real.Gamma (x + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $Q(x)=\\exp(\\psi(x+1))-x$.",
+      "id": "defect-definition",
+      "lean_fragment": "Real.exp (logDeriv Real.Gamma (x + 1)) - x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $Q$ completely monotone on $(0,\\infty)$? That is, is $Q$ infinitely differentiable there",
+      "id": "regularity-on-open-half-line",
+      "lean_fragment": "ContDiffOn ℝ ⊤ qiMorticiExpDigammaDefect (Set.Ioi 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $(-1)^k Q^{(k)}(x)\\ge 0$ for every integer $k\\ge 0$ and every $x>0$?",
+      "id": "all-orders-signed-inequality",
+      "lean_fragment": "∀ (k : ℕ) (x : ℝ), 0 < x →\n      0 ≤ (-1 : ℝ) ^ k * iteratedDeriv k qiMorticiExpDigammaDefect x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the derivative condition, $Q^{(0)}=Q$.",
+      "id": "zeroth-derivative",
+      "lean_fragment": "iteratedDeriv k qiMorticiExpDigammaDefect x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-05984dc3f15a92ed720e5ec85baa326bec1cb7e8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the entire positive-half-line question, including regularity and every derivative order starting at zero.",
+      "credit": "Qi and Mortici record the conjecture in their 2015 preprint, crediting Guo and Qi’s Remark 3.6. TrureTuring supplies the later formal refutation on the same interval.",
+      "motivation": "The question asks whether known decrease and convexity of the exponential digamma defect extend to alternating signs at every derivative order.",
+      "statement": "Let $Q(x)=\\exp(\\psi(x+1))-x$. Is $Q$ completely monotone on $(0,\\infty)$? That is, is $Q$ infinitely differentiable there, with $(-1)^k Q^{(k)}(x)\\ge 0$ for every integer $k\\ge 0$ and every $x>0$?",
+      "title": "Complete monotonicity of the exponential digamma defect (Qi–Mortici §1.1)"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化正半轴上的完整提问，包含正则性和所有阶的符号条件。这个具体函数在正半轴具有目标所用的解析正则性。",
+      "credit": "Feng Qi 与 Cristinel Mortici 在 2015 年预印本中记录该猜想，引述 B.-N. Guo 与 Feng Qi 的注 3.6。TrureTuring 给出同一区间上的后续形式化否证。",
+      "motivation": "双伽马函数指数差已有递减性和凸性结果。这个问题追问从零阶起的所有导数是否都满足交替符号条件。",
+      "statement": "令 $Q(x)=\\exp(\\psi(x+1))-x$。它在 $(0,\\infty)$ 上是否完全单调？也就是说，$Q$ 在该区间上是否无穷次可微，且对每个整数 $k\\ge 0$ 与每个 $x>0$，均有 $(-1)^k Q^{(k)}(x)\\ge 0$？",
+      "title": "双伽马函数指数差的完全单调性（Qi–Mortici 第 1.1 节）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-162211-080F-QiMorticiExpDigamma",
+  "review_scope": {
+    "boundary_cases": "The point x = 0 is outside the open interval, and k = 0 gives Q(x) ≥ 0 for every positive real x.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asserts regularity on the positive half-line and the nonnegative sign of the k-th derivative multiplied by (−1)^k for every permitted k and x.",
+      "correspondence": "Target.lean lines 5–12 implement the shifted exponential defect and the signed derivative condition. Analytic regularity holds on this interval for this Q, so using analytic rank preserves the complete proposition.",
+      "definitions": "The real digamma is Γ′/Γ at positive arguments, and Q(x) is the real exponential of that quantity at x + 1 minus x. The zeroth derivative is Q itself.",
+      "hypotheses": "The variable x ranges over positive reals and the order k ranges over all nonnegative integers. Every such x gives a strictly positive Gamma argument.",
+      "reviewer": "site-review-JeccPJoSaM_nNLFJN-8h0mjlCQli5W-31tMLMiiLg5c",
+      "scope": "The target follows the interval in the conjecture on p. 2. Remark 3.3 on p. 10 concerns two separate trigamma error functions.",
+      "source_statement": "Qi and Mortici, arXiv:1503.03020v1, §1.1, p. 2 after (1.3), record complete monotonicity of Q on (0,∞) as an open conjecture. The digamma is defined on p. 1."
+    },
+    "dependencies": "Mathlib supplies Real.Gamma, logDeriv, ContDiffOn and iteratedDeriv. The fixed TrureTuring source records the analytic exponential of the digamma and its real restriction.",
+    "domains": "Q is a real-valued function of a real variable. The assertion quantifies over Set.Ioi 0 and derivative orders in ℕ.",
+    "nonvacuity": "The point x = 1 and order k = 0 are among the inputs, and the digamma argument remains positive for every x under consideration.",
+    "preparer": "site-publication-05984dc3f15a92ed720e5ec85baa326bec1cb7e8",
+    "reviewer": "site-review-JeccPJoSaM_nNLFJN-8h0mjlCQli5W-31tMLMiiLg5c",
+    "source_sha256": "af2338715adf06f49d16be24a7a51cedce26fa151442630df4184c094e506670",
+    "target_digest": "88752d9b912bb5aa26f8d995b18aec081fd384fa819d14d44687c9a3f823e2ee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Feng Qi",
+      "Cristinel Mortici"
+    ],
+    "locator": "§1.1, p. 2, paragraph following (1.3). The paragraph defines Q, attributes the conjecture to [15, Remark 3.6], limits it to the positive half-line, and defines complete monotonicity. The definition of the digamma function is on p. 1.",
+    "path": "README.md",
+    "prior_credit": "Qi and Mortici attribute the conjecture to B.-N. Guo and Feng Qi, reference [15, Remark 3.6], and cite known monotonicity and convexity results. The cited TrureTuring theorem refutes the conjecture on the positive half-line using a signed derivative that is negative at x = 1.",
+    "revision": "05984dc3f15a92ed720e5ec85baa326bec1cb7e8",
+    "sha256": "af2338715adf06f49d16be24a7a51cedce26fa151442630df4184c094e506670"
+  },
+  "source_digest": "af2338715adf06f49d16be24a7a51cedce26fa151442630df4184c094e506670",
+  "sources": {
+    "README.md": {
+      "sha256": "af2338715adf06f49d16be24a7a51cedce26fa151442630df4184c094e506670"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Digamma\n\n/-- The function Q in Qi–Mortici §1.1. -/\nnoncomputable def qiMorticiExpDigammaDefect (x : ℝ) : ℝ :=\n  Real.exp (logDeriv Real.Gamma (x + 1)) - x\n\n/-- The complete monotonicity conjecture on the positive real half-line. -/\ndef wishpool_target_prop : Prop :=\n  ContDiffOn ℝ ⊤ qiMorticiExpDigammaDefect (Set.Ioi 0) ∧\n    ∀ (k : ℕ) (x : ℝ), 0 < x →\n      0 ≤ (-1 : ℝ) ^ k * iteratedDeriv k qiMorticiExpDigammaDefect x\n",
+    "state": "preparing",
+    "target_digest": "88752d9b912bb5aa26f8d995b18aec081fd384fa819d14d44687c9a3f823e2ee"
+  },
+  "target_id": "proposition"
+}

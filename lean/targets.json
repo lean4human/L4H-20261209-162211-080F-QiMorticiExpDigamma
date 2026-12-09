@@ -24,6 +24,30 @@
           "value": "该猜想问，双伽马函数指数差已知的递减性与凸性，能否推广为所有阶导数的交替符号不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The point x = 0 is outside the open interval, and k = 0 gives Q(x) ≥ 0 for every positive real x.",
+        "correspondence": {
+          "conclusion": "The frozen proposition asserts regularity on the positive half-line and the nonnegative sign of the k-th derivative multiplied by (−1)^k for every permitted k and x.",
+          "correspondence": "Target.lean lines 5–12 implement the shifted exponential defect and the signed derivative condition. Analytic regularity holds on this interval for this Q, so using analytic rank preserves the complete proposition.",
+          "definitions": "The real digamma is Γ′/Γ at positive arguments, and Q(x) is the real exponential of that quantity at x + 1 minus x. The zeroth derivative is Q itself.",
+          "hypotheses": "The variable x ranges over positive reals and the order k ranges over all nonnegative integers. Every such x gives a strictly positive Gamma argument.",
+          "reviewer": "site-review-JeccPJoSaM_nNLFJN-8h0mjlCQli5W-31tMLMiiLg5c",
+          "scope": "The target follows the interval in the conjecture on p. 2. Remark 3.3 on p. 10 concerns two separate trigamma error functions.",
+          "source_statement": "Qi and Mortici, arXiv:1503.03020v1, §1.1, p. 2 after (1.3), record complete monotonicity of Q on (0,∞) as an open conjecture. The digamma is defined on p. 1."
+        },
+        "dependencies": "Mathlib supplies Real.Gamma, logDeriv, ContDiffOn and iteratedDeriv. The fixed TrureTuring source records the analytic exponential of the digamma and its real restriction.",
+        "domains": "Q is a real-valued function of a real variable. The assertion quantifies over Set.Ioi 0 and derivative orders in ℕ.",
+        "evidence": {
+          "audit_sha256": "918b3b2a6ff45f3257aeefcd479c2c47191636547a8b200837bef9dba5f1745e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2cef45fdb0a69ff11706d9d706435360057c0c890b30ee84c396d8a5f90088aa"
+        },
+        "nonvacuity": "The point x = 1 and order k = 0 are among the inputs, and the digamma argument remains positive for every x under consideration.",
+        "preparer": "site-publication-05984dc3f15a92ed720e5ec85baa326bec1cb7e8",
+        "reviewer": "site-review-JeccPJoSaM_nNLFJN-8h0mjlCQli5W-31tMLMiiLg5c",
+        "source_sha256": "af2338715adf06f49d16be24a7a51cedce26fa151442630df4184c094e506670",
+        "target_digest": "88752d9b912bb5aa26f8d995b18aec081fd384fa819d14d44687c9a3f823e2ee"
+      },
       "source": {
         "authors": [
           "Feng Qi",
@@ -35,7 +59,7 @@
         "revision": "05984dc3f15a92ed720e5ec85baa326bec1cb7e8",
         "sha256": "af2338715adf06f49d16be24a7a51cedce26fa151442630df4184c094e506670"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "88752d9b912bb5aa26f8d995b18aec081fd384fa819d14d44687c9a3f823e2ee"
     }
   }
